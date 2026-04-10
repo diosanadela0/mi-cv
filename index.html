@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV – Adela Eugenia Diosan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --cream: #FAF7F2;
+    --ink: #1C1A17;
+    --muted: #6B6560;
+    --accent: #C4703A;
+    --accent-light: #E8C4A8;
+    --accent-pale: #F5EBE0;
+    --line: #E0D9D0;
+    --sidebar-bg: #2A2420;
+    --sidebar-text: #F0EAE2;
+    --sidebar-muted: #A89D93;
+  }
+  html, body { background: var(--cream); font-family: 'DM Sans', sans-serif; font-size: 9.5pt; color: var(--ink); line-height: 1.55; }
+  @media print {
+    html, body { background: white; }
+    .page { box-shadow: none; margin: 0; border-radius: 0; }
+    @page { margin: 0; size: A4; }
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 20px auto;
+    background: white;
+    display: grid;
+    grid-template-columns: 68mm 1fr;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+    overflow: hidden;
+  }
+  /* SIDEBAR */
+  .sidebar {
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    padding: 36px 20px 36px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .avatar-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .avatar-ring {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 2.5px solid var(--accent);
+    padding: 3px;
+    flex-shrink: 0;
+  }
+  .avatar-ring img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 80%;
+    display: block;
+  }
+  .name-block { text-align: center; }
+  .name-block .firstname {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16pt;
+    font-weight: 300;
+    letter-spacing: 1.5px;
+    color: var(--sidebar-text);
+    display: block;
+    line-height: 1.1;
+  }
+  .name-block .lastname {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10.5pt;
+    font-weight: 300;
+    letter-spacing: 3px;
+    color: var(--accent-light);
+    text-transform: uppercase;
+    display: block;
+    margin-top: 3px;
+  }
+  .tagline {
+    font-size: 7pt;
+    color: var(--sidebar-muted);
+    text-align: center;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .s-section { display: flex; flex-direction: column; gap: 9px; }
+  .s-label {
+    font-size: 6.5pt;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(196,112,58,0.3);
+  }
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    font-size: 7.5pt;
+    color: var(--sidebar-text);
+    line-height: 1.4;
+  }
+  .contact-item .icon { color: var(--accent); font-size: 8pt; flex-shrink: 0; margin-top: 1px; }
+  .contact-item a { color: var(--accent-light); text-decoration: none; word-break: break-word; font-size: 7pt; }
+  .skill-item { display: flex; flex-direction: column; gap: 3px; margin-bottom: 6px; }
+  .skill-name { font-size: 7.5pt; color: var(--sidebar-text); }
+  .skill-bar { height: 2.5px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
+  .skill-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-light)); border-radius: 2px; }
+  .lang-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .lang-name { font-size: 7.5pt; color: var(--sidebar-text); }
+  .lang-dots { display: flex; gap: 3px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; }
+  .dot.filled { background: var(--accent); }
+  .dot.empty { background: rgba(255,255,255,0.15); }
+  .sidebar-tag {
+    display: inline-block;
+    background: rgba(196,112,58,0.15);
+    border: 1px solid rgba(196,112,58,0.3);
+    color: var(--accent-light);
+    font-size: 6.5pt;
+    padding: 2px 7px;
+    border-radius: 10px;
+    margin: 2px 2px 0 0;
+    letter-spacing: 0.5px;
+  }
+  /* MAIN */
+  .main { padding: 34px 28px 34px 26px; display: flex; flex-direction: column; gap: 20px; }
+  .main-header {
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--accent);
+  }
+  .job-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19pt;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.1;
+    font-style: italic;
+  }
+  .job-subtitle {
+    font-size: 7.5pt;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+  .summary {
+    font-size: 8pt;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: 10px;
+    padding-left: 10px;
+    border-left: 2px solid var(--accent-light);
+  }
+  .section { display: flex; flex-direction: column; gap: 10px; }
+  .section-title {
+    font-size: 6.5pt;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+  .exp-entry {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3px 10px;
+    padding-bottom: 11px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .exp-entry:last-child { border-bottom: none; padding-bottom: 0; }
+  .exp-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10.5pt;
+    font-weight: 600;
+    color: var(--ink);
+    grid-column: 1;
+  }
+  .exp-date { font-size: 7pt; color: var(--accent); font-weight: 500; white-space: nowrap; grid-column: 2; grid-row: 1; text-align: right; margin-top: 3px; }
+  .exp-company { font-size: 7.5pt; color: var(--muted); grid-column: 1 / 3; display: flex; align-items: center; gap: 5px; }
+  .exp-company::before { content: '▸'; color: var(--accent-light); font-size: 7pt; }
+  .exp-desc { font-size: 7.5pt; color: var(--ink); grid-column: 1 / 3; line-height: 1.55; margin-top: 2px; }
+  .edu-entry { display: flex; gap: 10px; padding-bottom: 9px; border-bottom: 1px dashed var(--line); }
+  .edu-entry:last-child { border-bottom: none; padding-bottom: 0; }
+  .edu-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 4px; }
+  .edu-body { flex: 1; }
+  .edu-title { font-family: 'Cormorant Garamond', serif; font-size: 10pt; font-weight: 600; color: var(--ink); }
+  .edu-place { font-size: 7.5pt; color: var(--muted); margin-top: 1px; }
+  .edu-date { font-size: 7pt; color: var(--accent); margin-top: 1px; }
+  .book-card {
+    background: var(--accent-pale);
+    border-left: 3px solid var(--accent);
+    padding: 7px 9px;
+    border-radius: 0 3px 3px 0;
+    margin-bottom: 6px;
+  }
+  .book-card:last-child { margin-bottom: 0; }
+  .book-title { font-family: 'Cormorant Garamond', serif; font-size: 9.5pt; font-weight: 600; color: var(--ink); font-style: italic; }
+  .book-desc { font-size: 7pt; color: var(--muted); margin-top: 2px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <aside class="sidebar">
+    <div class="avatar-area">
+      <div class="avatar-ring">
+        <img src="fotoperfil.jpeg" alt="Foto de perfil">
+      </div>
+      <div class="name-block">
+        <span class="firstname">Adela Eugenia</span>
+        <span class="lastname">Diosan</span>
+      </div>
+      <div class="tagline">Creativa · Detallista · Polivalente</div>
+    </div>
+
+    <div class="s-section">
+      <div class="s-label">Contacto</div>
+      <div class="contact-item">
+        <span class="icon">📍</span>
+        <span>Iztapalapa, CDMX<br>México</span>
+      </div>
+      <div class="contact-item">
+        <span class="icon">📱</span>
+        <span>+52 55 3502 4554</span>
+      </div>
+      <div class="contact-item">
+        <span class="icon">✉</span>
+        <a href="mailto:diosanadela0@gmail.com">diosanadela0@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <span class="icon">🔗</span>
+        <a href="https://www.linkedin.com/in/adela-diosan-864692136">linkedin.com/in/adela-diosan</a>
+      </div>
+    </div>
+
+    <div class="s-section">
+      <div class="s-label">Habilidades digitales</div>
+      <div class="skill-item">
+        <span class="skill-name">Procreate / Procreate Animate</span>
+        <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Adobe Photoshop</span>
+        <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Ofimática (Word, Excel)</span>
+        <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Figma / UI Design</span>
+        <div class="skill-bar"><div class="skill-fill" style="width:50%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">CSS / JavaScript (en aprendizaje)</span>
+        <div class="skill-bar"><div class="skill-fill" style="width:35%"></div></div>
+      </div>
+      <div class="skill-item">
+        <span class="skill-name">Unity / 3Ds Max (nociones)</span>
+        <div class="skill-bar"><div class="skill-fill" style="width:25%"></div></div>
+      </div>
+    </div>
+
+    <div class="s-section">
+      <div class="s-label">Idiomas</div>
+      <div class="lang-item">
+        <span class="lang-name">Español</span>
+        <div class="lang-dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+        </div>
+      </div>
+      <div class="lang-item">
+        <span class="lang-name">Rumano</span>
+        <div class="lang-dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+        </div>
+      </div>
+      <div class="lang-item">
+        <span class="lang-name">Catalán</span>
+        <div class="lang-dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+        </div>
+      </div>
+      <div class="lang-item">
+        <span class="lang-name">Inglés</span>
+        <div class="lang-dots">
+          <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot empty"></div><div class="dot empty"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-section">
+      <div class="s-label">Aptitudes</div>
+      <div style="line-height:1.9">
+        <span class="sidebar-tag">Puntualidad</span>
+        <span class="sidebar-tag">Trabajo en equipo</span>
+        <span class="sidebar-tag">Ganas de aprender</span>
+        <span class="sidebar-tag">Atención al detalle</span>
+        <span class="sidebar-tag">Creatividad</span>
+        <span class="sidebar-tag">Dibujo artístico</span>
+        <span class="sidebar-tag">Orientación al cliente</span>
+      </div>
+    </div>
+
+    <div class="s-section">
+      <div class="s-label">Nacionalidad</div>
+      <div class="contact-item">
+        <span class="icon">🇪🇸</span>
+        <span>Española (residente en México)</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <div class="main-header">
+      <div class="job-title">Auxiliar Administrativa<br>& Recepcionista</div>
+      <div class="job-subtitle">Atención al cliente · Data entry · Trabajo remoto</div>
+      <div class="summary">
+        Persona creativa, organizada y con gran capacidad de adaptación. Con experiencia en entornos de trabajo en equipo, atención al cliente, 
+        y gestión de tareas administrativas. Autora publicada y artista visual, con habilidades digitales en diseño y ofimática. 
+        Comprometida, puntual y con muchas ganas de seguir creciendo profesionalmente.
+      </div>
+    </div>
+
+    <!-- EXPERIENCIA -->
+    <div class="section">
+      <div class="section-title">Experiencia laboral</div>
+
+      <div class="exp-entry">
+        <div class="exp-role">Encargada de turno / Maquinista</div>
+        <div class="exp-date">2022 – 2025</div>
+        <div class="exp-company">Productos Gemi 1966 S.L. · Bellpuig, Lleida (España)</div>
+        <div class="exp-desc">
+          Responsable del turno de tarde en línea de producción alimentaria. Supervisión de equipo, control de calidad, 
+          operación de maquinaria industrial y coordinación con otros departamentos.
+        </div>
+      </div>
+
+      <div class="exp-entry">
+        <div class="exp-role">Operaria de selección y empaquetado</div>
+        <div class="exp-date">2020 – 2022</div>
+        <div class="exp-company">Argal Alimentación S.A. · Golmés, Lleida (España)</div>
+        <div class="exp-desc">
+          Operación de maquinaria en planta alimentaria. Selección de producto, control de calidad y empaquetado en cadena de producción.
+        </div>
+      </div>
+
+      <div class="exp-entry">
+        <div class="exp-role">Operaria de almacén y clasificación</div>
+        <div class="exp-date">2016 – 2020</div>
+        <div class="exp-company">JT Hiring ETT · Empleo Expres ETT · Bellpuig / Lleida (España)</div>
+        <div class="exp-desc">
+          A través de empresas de trabajo temporal: selección y empaquetado de fruta en almacén. Trabajo en equipo bajo estándares de higiene y producción.
+        </div>
+      </div>
+
+      <div class="exp-entry">
+        <div class="exp-role">Tatuadora Artística (Freelance)</div>
+        <div class="exp-date">2018 – actualidad</div>
+        <div class="exp-company">Autónoma · España / México</div>
+        <div class="exp-desc">
+          Diseño personalizado de tatuajes, atención y asesoramiento al cliente, mantenimiento de higiene y esterilización. 
+          Certificada por la Unión de Tatuadores Rumanos (2018).
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FORMACIÓN -->
+    <div class="section">
+      <div class="section-title">Formación académica</div>
+
+      <div class="edu-entry">
+        <div class="edu-dot"></div>
+        <div class="edu-body">
+          <div class="edu-title">Google UX Design Certificate</div>
+          <div class="edu-place">Coursera (en curso)</div>
+          <div class="edu-date">2026 – en progreso</div>
+        </div>
+      </div>
+
+      <div class="edu-entry">
+        <div class="edu-dot"></div>
+        <div class="edu-body">
+          <div class="edu-title">Diseño Web Adaptable + JavaScript + Desarrollo back-end y API + Desarrollo front-end + Python</div>
+          <div class="edu-place">freeCodeCamp (en curso)</div>
+          <div class="edu-date">2026 – en progreso</div>
+        </div>
+      </div>
+
+      <div class="edu-entry">
+        <div class="edu-dot"></div>
+        <div class="edu-body">
+          <div class="edu-title">Ofimática (6 meses)</div>
+          <div class="edu-place">Cursos Femxa · Barcelona, España</div>
+          <div class="edu-date">2024 – 2025</div>
+        </div>
+      </div>
+
+      <div class="edu-entry">
+        <div class="edu-dot"></div>
+        <div class="edu-body">
+          <div class="edu-title">Curso de Creación de Videojuegos 3D – Game Designer</div>
+          <div class="edu-place">GADE Business School · Madrid (500 horas, online)</div>
+          <div class="edu-date">2023</div>
+        </div>
+      </div>
+
+      <div class="edu-entry">
+        <div class="edu-dot"></div>
+        <div class="edu-body">
+          <div class="edu-title">Certificada en Tatuaje Artístico</div>
+          <div class="edu-place">Unión de Tatuadores Rumanos · Rumanía</div>
+          <div class="edu-date">2018</div>
+        </div>
+      </div>
+
+      <div class="edu-entry">
+        <div class="edu-dot"></div>
+        <div class="edu-body">
+          <div class="edu-title">Educación Secundaria Obligatoria (ESO)</div>
+          <div class="edu-place">INS Josep Vallverdú, Les Borges Blanques · Generalitat de Catalunya</div>
+          <div class="edu-date">Graduada junio 2015</div>
+        </div>
+      </div>
+
+      <div class="edu-entry">
+        <div class="edu-dot"></div>
+        <div class="edu-body">
+          <div class="edu-title">Educación Primaria</div>
+          <div class="edu-place">Escola Albirka · Arbeca, Lleida</div>
+          <div class="edu-date">2007 – 2011</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PUBLICACIONES -->
+    <div class="section">
+      <div class="section-title">Publicaciones</div>
+      <div class="book-card">
+        <div class="book-title"><a href="https://www.amazon.com.mx/Dudu-Spanish-Adela-Eugenia-Diosan/dp/B0F9FWP2CS/ref=sr_1_1?__mk_es_MX=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=2ZSOFIL9VPMYU&dib=eyJ2IjoiMSJ9.sxS9lhR1ZW8FcN5EFvhGyBMsRsOHt2Sk_JsggBzDPm3GjHj071QN20LucGBJIEps.RNDRrJe7u8ElyLylsyxBqmkYHCPOBNHEnhxH6dBMkk8&dib_tag=se&keywords=Dudu+adela&qid=1775792857&sprefix=dudu+adela+%2Caps%2C160&sr=8-1&ufe=app_do%3Aamzn1.fos.de93fa6a-174c-4df7-be7c-5bc8e9c5a71b" target="_blank">Dudu</a></div>
+        <div class="book-desc">Cuento infantil publicado en Amazon. Colaboración con fundación de protección animal; parte de los beneficios donados al rescate de perritos abandonados.</div>
+      </div>
+      <div class="book-card">
+        <div class="book-title"><a href="https://www.amazon.com.mx/pesadilla-Don-Ernesto-Spanish/dp/B0F4MV1863/ref=sr_1_1?__mk_es_MX=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=2AHD1A5XFA6FR&dib=eyJ2IjoiMSJ9.sijf7fxIZ3HZ16QttFJxaQ.RF4C7T_oDCOVqMWezn9AOydO8UjmwMOOnp0eDPYrIeY&dib_tag=se&keywords=La+pesadilla+de+don+ernesto+adela&qid=1775793343&sprefix=la+pesadilla+de+don+ernesto+adela%2Caps%2C156&sr=8-1&ufe=app_do%3Aamzn1.fos.de93fa6a-174c-4df7-be7c-5bc8e9c5a71b" target="_blank">La pesadilla de Don Ernesto</a></div>
+        <div class="book-desc">Cuento infantil publicado en Amazon. Historia sobre amistad, generosidad y trabajo en equipo para los más pequeños.</div>
+      </div>
+    </div>
+
+  </main>
+
+</div>
+</body>
+</html>
